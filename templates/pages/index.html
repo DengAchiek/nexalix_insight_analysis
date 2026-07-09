@@ -1,0 +1,120 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Home — NIA{% endblock %}
+{% block body_class %}app-page{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  {% set active_page = 'index' %}
+  {% include "components/sidebar.html" %}
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <button class="btn-nia-ghost sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+      <div>
+        <h1>Welcome back, Jordan</h1>
+        <div class="sub">Here's what's happening across your datasets today.</div>
+      </div>
+      <label class="ms-auto app-search" for="datasetSearch">
+        <i class="bi bi-search"></i>
+        <input id="datasetSearch" type="search" placeholder="Search datasets...">
+      </label>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-4" data-aos="fade-up">
+        <a href="{{ url_for('upload') }}" class="glass quick-card">
+          <div class="qc-icon"><i class="bi bi-cloud-arrow-up-fill"></i></div>
+          <h6>Upload a dataset</h6>
+          <p>CSV, Excel, SQL or JSON cleaned and analyzed automatically.</p>
+        </a>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="80">
+        <a href="{{ url_for('dashboard') }}" class="glass quick-card">
+          <div class="qc-icon"><i class="bi bi-grid-1x2-fill"></i></div>
+          <h6>Open dashboard</h6>
+          <p>Jump back into your latest analysis and AI insights.</p>
+        </a>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="160">
+        <a href="{{ url_for('assistant') }}" class="glass quick-card">
+          <div class="qc-icon"><i class="bi bi-chat-square-text-fill"></i></div>
+          <h6>Ask NIA a question</h6>
+          <p>Query any dataset in plain English, no formulas needed.</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Overview stats -->
+    <div class="row g-3 mb-5">
+      <div class="col-6 col-lg-3"><div class="glass dash-stat text-center py-3"><div class="num">12</div><div class="lbl">Datasets</div></div></div>
+      <div class="col-6 col-lg-3"><div class="glass dash-stat text-center py-3"><div class="num">184K</div><div class="lbl">Rows processed</div></div></div>
+      <div class="col-6 col-lg-3"><div class="glass dash-stat text-center py-3"><div class="num">37</div><div class="lbl">Reports generated</div></div></div>
+      <div class="col-6 col-lg-3"><div class="glass dash-stat text-center py-3"><div class="num">99.1%</div><div class="lbl">Avg. accuracy</div></div></div>
+    </div>
+
+    <!-- Recent datasets -->
+    <div class="glass p-4" data-aos="fade-up">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0" style="font-family:var(--display); font-weight:600;">Recent datasets</h5>
+        <a href="{{ url_for('dashboard') }}" class="nav-link-nia">View all</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table-nia">
+          <thead>
+            <tr><th>Dataset</th><th>Rows</th><th>Uploaded</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Dataset"><i class="bi bi-file-earmark-spreadsheet-fill me-2" style="color:var(--accent);"></i>sales_2026.csv</td>
+              <td>15,320</td><td>2 hours ago</td>
+              <td><span class="status-pill ready">Ready</span></td>
+              <td><a href="{{ url_for('dashboard') }}" class="nav-link-nia"><i class="bi bi-arrow-up-right"></i></a></td>
+            </tr>
+            <tr>
+              <td data-label="Dataset"><i class="bi bi-file-earmark-excel-fill me-2" style="color:var(--accent);"></i>inventory_q2.xlsx</td>
+              <td>8,742</td><td>Yesterday</td>
+              <td><span class="status-pill ready">Ready</span></td>
+              <td><a href="{{ url_for('dashboard') }}" class="nav-link-nia"><i class="bi bi-arrow-up-right"></i></a></td>
+            </tr>
+            <tr>
+              <td data-label="Dataset"><i class="bi bi-filetype-json me-2" style="color:var(--accent);"></i>churn_events.json</td>
+              <td>3,105</td><td>2 days ago</td>
+              <td><span class="status-pill processing">Processing</span></td>
+              <td><a href="{{ url_for('assistant') }}" class="nav-link-nia" aria-label="Ask NIA about churn_events.json"><i class="bi bi-arrow-up-right"></i></a></td>
+            </tr>
+            <tr>
+              <td data-label="Dataset"><i class="bi bi-database-fill me-2" style="color:var(--accent);"></i>crm_export.sql</td>
+              <td>21,940</td><td>4 days ago</td>
+              <td><span class="status-pill error">Needs review</span></td>
+              <td><a href="{{ url_for('upload') }}" class="nav-link-nia" aria-label="Review crm_export.sql upload"><i class="bi bi-arrow-up-right"></i></a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty-state d-none" id="datasetEmpty">No datasets match that search.</div>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  niaInitCounters('.counter-num');
+  const datasetSearch = document.getElementById('datasetSearch');
+  const datasetRows = document.querySelectorAll('.table-nia tbody tr');
+  const datasetEmpty = document.getElementById('datasetEmpty');
+
+  datasetSearch?.addEventListener('input', () => {
+    const query = datasetSearch.value.trim().toLowerCase();
+    let visibleCount = 0;
+    datasetRows.forEach((row) => {
+      const match = row.textContent.toLowerCase().includes(query);
+      row.hidden = !match;
+      if(match) visibleCount += 1;
+    });
+    if(datasetEmpty) datasetEmpty.classList.toggle('d-none', visibleCount > 0);
+  });
+</script>
+{% endblock %}

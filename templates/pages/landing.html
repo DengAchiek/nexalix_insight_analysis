@@ -1,0 +1,430 @@
+{% extends "layout/base.html" %}
+
+{% block title %}NIA — AI Powered Data Intelligence{% endblock %}
+
+{% block body %}
+{% include "components/navbar.html" %}
+
+<!--  Hero section -->
+<header class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-up">
+        <span class="eyebrow-badge"><i class="bi bi-stars"></i> AI Powered Data Intelligence</span>
+        <h1 class="mt-4 mb-4">Transform Raw Data Into <span class="grad-text">Powerful Insights</span> Within Seconds</h1>
+        <p class="lead-nia mb-4">Upload CSV, Excel, SQL or JSON datasets and let NIA automatically clean, analyze, visualize and explain your data using artificial intelligence.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('upload') }}" class="btn-hero-primary ripple">Get Started</a>
+          <a href="#how" class="btn-outline-nia"><i class="bi bi-diagram-3"></i> See Workflow</a>
+        </div>
+        <div class="d-flex gap-4 mt-5">
+          <div><span class="counter-num fw-600 fs-4" data-count="15320">0</span><div class="lbl text-uppercase" style="color:var(--muted);font-size:.72rem;letter-spacing:.06em;">Rows analyzed</div></div>
+          <div><span class="counter-num fw-600 fs-4" data-count="98">0</span><span class="fs-4">%</span><div class="lbl text-uppercase" style="color:var(--muted);font-size:.72rem;letter-spacing:.06em;">Accuracy</div></div>
+          <div><span class="counter-num fw-600 fs-4" data-count="3">0</span><span class="fs-4">s</span><div class="lbl text-uppercase" style="color:var(--muted);font-size:.72rem;letter-spacing:.06em;">Avg. analysis</div></div>
+        </div>
+      </div>
+
+      <!-- Dashboard Preview -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150">
+        <div class="dash-float">
+          <div class="glass dash-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="fw-600" style="font-family:var(--display);font-size:.95rem;">Dataset Summary</span>
+              <span class="mono" style="font-size:.72rem;color:var(--muted);">sales_2026.csv</span>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-3"><div class="dash-stat text-center"><div class="num">15,320</div><div class="lbl">Rows</div></div></div>
+              <div class="col-3"><div class="dash-stat text-center"><div class="num">18</div><div class="lbl">Columns</div></div></div>
+              <div class="col-3"><div class="dash-stat text-center"><div class="num">1.3%</div><div class="lbl">Missing</div></div></div>
+              <div class="col-3"><div class="dash-stat text-center"><div class="num">0.2%</div><div class="lbl">Duplicate</div></div></div>
+            </div>
+            <div class="mb-3">
+              <div class="lbl mb-2" style="color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;">Correlation Heatmap</div>
+              <div class="row g-1" id="heatmap"></div>
+            </div>
+            <div class="mb-3">
+              <div class="lbl mb-2" style="color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;">Revenue Trend</div>
+              <div id="sparkline" class="mini-sparkline"></div>
+            </div>
+            <div class="dash-stat">
+              <div class="lbl mb-1" style="color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;">AI Insights</div>
+              <div class="insight-row"><i class="bi bi-check-circle-fill"></i> Revenue increased 32% quarter over quarter</div>
+              <div class="insight-row"><i class="bi bi-check-circle-fill"></i> Customer churn dropped to 2.1%</div>
+              <div class="insight-row"><i class="bi bi-check-circle-fill"></i> Region East outperforms all others</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!--  Trusted By, this is to highlight the companies that have worked woth Nexalix Isight Analysis -->
+<section class="trusted-strip">
+  <div class="container">
+    <div class="trusted-label">Trusted by data teams at</div>
+    <div class="logo-marquee">
+      <span><i class="bi bi-hexagon-fill me-1"></i>Vertica Labs</span>
+      <span><i class="bi bi-triangle-fill me-1"></i>Northwind</span>
+      <span><i class="bi bi-circle-fill me-1"></i>Orbital</span>
+      <span><i class="bi bi-square-fill me-1"></i>Fenwick</span>
+      <span><i class="bi bi-diamond-fill me-1"></i>Cascade Retail</span>
+      <span><i class="bi bi-hexagon-fill me-1"></i>Ironclad</span>
+    </div>
+  </div>
+</section>
+
+<!--  Features  -->
+<section class="section-nia" id="features">
+  <div class="container">
+    <div class="text-center mx-auto" style="max-width:640px;" data-aos="fade-up">
+      <div class="section-eyebrow">Capabilities</div>
+      <h2 class="section-title">Everything your data needs, automatically</h2>
+      <p class="section-sub mx-auto mt-3">NIA handles the entire pipeline from raw file to boardroom-ready insight no notebooks required.</p>
+    </div>
+    <div class="row g-4 mt-4">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="glass feature-card">
+          <div class="feature-icon"><i class="bi bi-clipboard2-data-fill"></i></div>
+          <h5>Automatic Data Cleaning</h5>
+          <p>NIA scans every column the moment it lands and repairs what it finds.</p>
+          <ul>
+            <li><i class="bi bi-check-circle-fill"></i>Missing values</li>
+            <li><i class="bi bi-check-circle-fill"></i>Duplicates</li>
+            <li><i class="bi bi-check-circle-fill"></i>Outliers</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="glass feature-card">
+          <div class="feature-icon"><i class="bi bi-bar-chart-line-fill"></i></div>
+          <h5>Interactive Visualizations</h5>
+          <p>Charts render themselves based on what your data actually shows, then stay live as you filter.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
+        <div class="glass feature-card">
+          <div class="feature-icon"><i class="bi bi-cpu-fill"></i></div>
+          <h5>Machine Learning</h5>
+          <p>Forecasts, clustering and anomaly detection run in the background — no model tuning required.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="glass feature-card">
+          <div class="feature-icon"><i class="bi bi-stars"></i></div>
+          <h5>AI Insights</h5>
+          <p>Plain-language explanations of what changed, why it changed, and what to check next.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="glass feature-card">
+          <div class="feature-icon"><i class="bi bi-file-earmark-bar-graph-fill"></i></div>
+          <h5>Report Generation</h5>
+          <p>Export a formatted, shareable report the moment analysis finishes no copy-pasting charts.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
+        <div class="glass feature-card">
+          <div class="feature-icon"><i class="bi bi-chat-square-text-fill"></i></div>
+          <h5>Natural Language Queries</h5>
+          <p>Ask questions about your dataset in plain English and get an answer, not a formula.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  How It Works -->
+<section class="section-nia" id="how">
+  <div class="container">
+    <div class="text-center mx-auto" style="max-width:600px;" data-aos="fade-up">
+      <div class="section-eyebrow">Process</div>
+      <h2 class="section-title">From file to insight, in one pass</h2>
+    </div>
+    <div class="flow-wrap mt-5">
+      <div class="flow-line"></div>
+      <div class="flow-step" data-aos="fade-up">
+        <div class="flow-node">01</div>
+        <div><h5>Upload Dataset</h5><p>Drop in a CSV, Excel, SQL export or JSON file any size, any shape.</p></div>
+      </div>
+      <div class="flow-step" data-aos="fade-up">
+        <div class="flow-node">02</div>
+        <div><h5>Automatic Cleaning</h5><p>Missing values, duplicates and outliers are detected and resolved.</p></div>
+      </div>
+      <div class="flow-step" data-aos="fade-up">
+        <div class="flow-node">03</div>
+        <div><h5>AI Analysis</h5><p>NIA profiles every column and surfaces the relationships that matter.</p></div>
+      </div>
+      <div class="flow-step" data-aos="fade-up">
+        <div class="flow-node">04</div>
+        <div><h5>Visualizations</h5><p>Charts and heatmaps are generated automatically from the analysis.</p></div>
+      </div>
+      <div class="flow-step" data-aos="fade-up">
+        <div class="flow-node">05</div>
+        <div><h5>Predictions</h5><p>Forecasts and trend projections are layered on top of your history.</p></div>
+      </div>
+      <div class="flow-step" data-aos="fade-up">
+        <div class="flow-node">06</div>
+        <div><h5>Download Report</h5><p>Export everything as a polished, shareable report in one click.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  AI Assistant Preview  -->
+<section class="section-nia">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="section-eyebrow">Ask anything</div>
+        <h2 class="section-title">Talk to your data like a teammate</h2>
+        <p class="section-sub mt-3">Natural language queries turn a wall of numbers into a conversation. Ask why something happened, and NIA points to the columns and rows behind the answer.</p>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="glass chat-window">
+          <div class="chat-header">
+            <span class="chat-dot" style="background:#F87171;"></span>
+            <span class="chat-dot" style="background:#FBBF24;"></span>
+            <span class="chat-dot" style="background:#34D399;"></span>
+            <span class="ms-2 mono" style="font-size:.78rem;color:var(--muted);">NIA Assistant</span>
+          </div>
+          <div class="chat-body">
+            <div class="bubble user">Why did sales decrease in March?</div>
+            <div class="bubble ai">
+              Sales dropped 18% in March. Primary causes:
+              <ul>
+                <li>Low inventory in Region West</li>
+                <li>Reduced marketing spend</li>
+                <li>Seasonal demand dip</li>
+              </ul>
+            </div>
+            <div class="bubble ai" id="typingBubble"><span id="typedTarget"></span><span class="typing-cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  Why Choose NIA  -->
+<section class="section-nia" id="why">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="section-eyebrow">Why NIA</div>
+        <h2 class="section-title mb-4">Built for people who don't have time to build dashboards</h2>
+        <div class="why-row">
+          <div class="why-num">01</div>
+          <div><h6>No SQL, no notebooks</h6><p>Upload a file and get an answer no query language to learn.</p></div>
+        </div>
+        <div class="why-row">
+          <div class="why-num">02</div>
+          <div><h6>Explains itself</h6><p>Every chart comes with a plain-language reason for what it shows.</p></div>
+        </div>
+        <div class="why-row">
+          <div class="why-num">03</div>
+          <div><h6>Works with what you already have</h6><p>CSV, Excel, SQL exports and JSON — no migration required.</p></div>
+        </div>
+        <div class="why-row">
+          <div class="why-num">04</div>
+          <div><h6>Private by default</h6><p>Your data is processed for your analysis only, never used to train shared models.</p></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="why-visual d-none d-lg-block" data-aos="zoom-in">
+          <div class="why-ring" style="width:340px;height:340px;top:20px;left:50%;transform:translateX(-50%);"></div>
+          <div class="why-ring" style="width:260px;height:260px;top:60px;left:50%;transform:translateX(-50%);border-color:rgba(139,92,246,0.28);"></div>
+          <div class="why-ring" style="width:180px;height:180px;top:100px;left:50%;transform:translateX(-50%);border-color:rgba(6,182,212,0.3);"></div>
+          <div class="glass position-absolute d-flex align-items-center justify-content-center" style="width:120px;height:120px;top:150px;left:50%;transform:translateX(-50%);border-radius:50%;">
+            <span class="nia-logo" style="font-size:1.6rem;">NIA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing  -->
+<section class="section-nia" id="pricing">
+  <div class="container">
+    <div class="text-center mx-auto" style="max-width:600px;" data-aos="fade-up">
+      <div class="section-eyebrow">Pricing</div>
+      <h2 class="section-title">Simple plans that scale with your data</h2>
+    </div>
+    <div class="row g-4 mt-4 justify-content-center">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up">
+        <div class="glass price-card">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">Free</div>
+          <p style="color:var(--muted); font-size:.88rem;">For trying NIA on a single dataset.</p>
+          <ul>
+            <li><i class="bi bi-check-circle-fill"></i>Up to 3 datasets / month</li>
+            <li><i class="bi bi-check-circle-fill"></i>Automatic cleaning</li>
+            <li><i class="bi bi-check-circle-fill"></i>Basic visualizations</li>
+            <li><i class="bi bi-check-circle-fill"></i>Community support</li>
+          </ul>
+          <a href="{{ url_for('upload') }}" class="btn-outline-nia w-100 justify-content-center d-flex">Start Free</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass price-card popular">
+          <span class="popular-badge">Most Popular</span>
+          <div class="plan-name">Professional</div>
+          <div class="plan-price">$29<span>/month</span></div>
+          <p style="color:var(--muted); font-size:.88rem;">For analysts who ship insights weekly.</p>
+          <ul>
+            <li><i class="bi bi-check-circle-fill"></i>Unlimited datasets</li>
+            <li><i class="bi bi-check-circle-fill"></i>ML forecasting</li>
+            <li><i class="bi bi-check-circle-fill"></i>Natural language queries</li>
+            <li><i class="bi bi-check-circle-fill"></i>Report generation</li>
+            <li><i class="bi bi-check-circle-fill"></i>Priority support</li>
+          </ul>
+          <a href="{{ url_for('upload') }}" class="btn-nia-primary ripple w-100 justify-content-center d-flex">Get Started</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass price-card">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price">Custom</div>
+          <p style="color:var(--muted); font-size:.88rem;">For teams with dedicated compliance needs.</p>
+          <ul>
+            <li><i class="bi bi-check-circle-fill"></i>Everything in Professional</li>
+            <li><i class="bi bi-check-circle-fill"></i>SSO &amp; audit logs</li>
+            <li><i class="bi bi-check-circle-fill"></i>Dedicated infrastructure</li>
+            <li><i class="bi bi-check-circle-fill"></i>SLA &amp; onboarding</li>
+          </ul>
+          <a href="mailto:sales@nexalix.com?subject=NIA%20Enterprise%20demo" class="btn-outline-nia w-100 justify-content-center d-flex">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  Testimonials  -->
+<section class="section-nia">
+  <div class="container">
+    <div class="text-center mx-auto" style="max-width:600px;" data-aos="fade-up">
+      <div class="section-eyebrow">Testimonials</div>
+      <h2 class="section-title">Teams that stopped waiting on reports</h2>
+    </div>
+    <div class="row g-4 mt-4">
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="glass testi-card">
+          <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p>"NIA reduced our reporting time from hours to minutes. Our whole team relies on it before every leadership review."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">JM</div>
+            <div><div class="testi-name">Jordan Marsh</div><div class="testi-role">CEO, Vertica Labs</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass testi-card">
+          <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p>"We replaced three separate BI tools with NIA. The natural language queries alone paid for the subscription."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">RK</div>
+            <div><div class="testi-name">Riya Kapoor</div><div class="testi-role">Head of Analytics, Northwind</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass testi-card">
+          <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p>"The automatic cleaning step alone saved my team a full day of every sprint. It just works."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">DA</div>
+            <div><div class="testi-name">Daniel Ashworth</div><div class="testi-role">Data Lead, Cascade Retail</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  FAQ  -->
+<section class="section-nia" id="faq">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4" data-aos="fade-right">
+        <div class="section-eyebrow">FAQ</div>
+        <h2 class="section-title">Questions, answered</h2>
+        <p class="section-sub mt-3">Can't find what you're looking for? Reach out to our team directly.</p>
+      </div>
+      <div class="col-lg-8" data-aos="fade-left">
+        <div class="accordion accordion-nia" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">What file formats does NIA support?</button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">NIA accepts CSV, Excel (.xlsx), SQL exports and JSON files up to your plan's size limit. Files are parsed and profiled automatically the moment they're uploaded.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">How accurate is the automatic cleaning?</button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">NIA flags missing values, duplicates and statistical outliers, then shows you exactly what it changed before finalizing the dataset. You can review or undo any step.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Is my data used to train shared models?</button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">No. Your datasets are processed only for your own analysis and are never used to train models shared across other accounts.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Can I cancel my plan at any time?</button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes. Professional plans are billed monthly and can be cancelled at any time from your account settings no long-term contract required.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">Do you offer an Enterprise trial?</button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes contact sales and we'll set up a scoped trial with your own data and infrastructure requirements.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  CTA  -->
+<section class="section-nia">
+  <div class="container">
+    <div class="cta-section text-center" data-aos="zoom-in">
+      <h2 class="mb-4">Ready to analyze your data?</h2>
+      <p style="color:var(--muted); max-width:480px; margin:0 auto 30px;">Join teams turning raw spreadsheets into decisions in seconds, not sprints.</p>
+      <a href="{{ url_for('upload') }}" class="btn-hero-primary ripple">Get Started Free</a>
+    </div>
+  </div>
+</section>
+
+{% include "components/footer.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  niaInitCounters('.counter-num');
+  niaInitHeatmap('heatmap', 24);
+  niaInitSparkline('sparkline', [12,14,13,17,19,18,22,25,23,28,31,29,34,38]);
+  if(window.Typed && document.getElementById('typedTarget')){
+    new Typed('#typedTarget', {
+      strings:['Want me to break this down by region instead?'],
+      typeSpeed:28, showCursor:false, startDelay:900
+    });
+  } else if(document.getElementById('typedTarget')){
+    document.getElementById('typedTarget').textContent = 'Want me to break this down by region instead?';
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,207 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Upload Dataset — NIA{% endblock %}
+{% block body_class %}app-page{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  {% set active_page = 'upload' %}
+  {% include "components/sidebar.html" %}
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <button class="btn-nia-ghost sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+      <div>
+        <h1>Upload a dataset</h1>
+        <div class="sub">NIA will clean, analyze and visualize it automatically.</div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <form id="uploadForm" method="post" enctype="multipart/form-data" action="{{ url_for('upload') }}">
+          {% if upload_error %}
+          <div class="alert alert-danger" role="alert">{{ upload_error }}</div>
+          {% endif %}
+
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-describedby="uploadHelp uploadStatus" data-aos="fade-up">
+            <div class="dz-icon"><i class="bi bi-cloud-arrow-up-fill"></i></div>
+            <h5 id="dropzoneTitle" style="font-family:var(--display); font-weight:600;">Drag &amp; drop your file here</h5>
+            <p id="uploadHelp" style="color:var(--muted); font-size:.9rem;">or click to browse from your computer</p>
+            <input type="file" id="fileInput" name="dataset" accept=".csv,.xlsx,.xls,.sql,.json" hidden>
+            <div class="file-meta d-none" id="fileMeta"></div>
+            <div class="mt-3">
+              <span class="format-chip"><i class="bi bi-filetype-csv"></i> CSV</span>
+              <span class="format-chip"><i class="bi bi-file-earmark-excel"></i> Excel</span>
+              <span class="format-chip"><i class="bi bi-database"></i> SQL</span>
+              <span class="format-chip"><i class="bi bi-filetype-json"></i> JSON</span>
+            </div>
+          </div>
+
+          <!-- Upload progress (hidden until a file is selected) -->
+          <div class="glass p-3 mt-3 d-none" id="progressCard" aria-live="polite">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="mono" style="font-size:.82rem;" id="progressFileName">file.csv</span>
+              <span class="mono" style="font-size:.82rem; color:var(--muted);" id="progressPct">0%</span>
+            </div>
+            <div class="progress-nia"><div class="bar" id="progressBar" style="width:0%;"></div></div>
+          </div>
+          <div class="mt-3 d-none" id="uploadStatus" aria-live="polite"></div>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <button type="submit" class="btn-nia-primary ripple" id="uploadSubmit"><i class="bi bi-magic me-1"></i>Analyze dataset</button>
+            <span class="align-self-center form-note">Max file size 200MB on the Professional plan</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Recent uploads -->
+      <div class="col-lg-5">
+        <div class="glass p-4 h-100" data-aos="fade-up" data-aos-delay="100">
+          <h6 style="font-family:var(--display); font-weight:600;" class="mb-3">Recent uploads</h6>
+          <div class="table-responsive">
+            <table class="table-nia">
+              <tbody>
+                <tr>
+                  <td><i class="bi bi-file-earmark-spreadsheet-fill me-2" style="color:var(--accent);"></i>sales_2026.csv</td>
+                  <td><span class="status-pill ready">Ready</span></td>
+                </tr>
+                <tr>
+                  <td><i class="bi bi-file-earmark-excel-fill me-2" style="color:var(--accent);"></i>inventory_q2.xlsx</td>
+                  <td><span class="status-pill ready">Ready</span></td>
+                </tr>
+                <tr>
+                  <td><i class="bi bi-filetype-json me-2" style="color:var(--accent);"></i>churn_events.json</td>
+                  <td><span class="status-pill processing">Processing</span></td>
+                </tr>
+                <tr>
+                  <td><i class="bi bi-database-fill me-2" style="color:var(--accent);"></i>crm_export.sql</td>
+                  <td><span class="status-pill error">Needs review</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+  const progressCard = document.getElementById('progressCard');
+  const progressBar = document.getElementById('progressBar');
+  const progressPct = document.getElementById('progressPct');
+  const progressFileName = document.getElementById('progressFileName');
+  const uploadForm = document.getElementById('uploadForm');
+  const uploadStatus = document.getElementById('uploadStatus');
+  const fileMeta = document.getElementById('fileMeta');
+  const dropzoneTitle = document.getElementById('dropzoneTitle');
+  const uploadSubmit = document.getElementById('uploadSubmit');
+  const acceptedExtensions = ['csv','xlsx','xls','sql','json'];
+  const maxBytes = 200 * 1024 * 1024;
+  let progressTimer = null;
+
+  dropzone.addEventListener('click', () => fileInput.click());
+  dropzone.addEventListener('keydown', (event) => {
+    if(event.key === 'Enter' || event.key === ' '){
+      event.preventDefault();
+      fileInput.click();
+    }
+  });
+
+  ['dragenter','dragover'].forEach(evt=>{
+    dropzone.addEventListener(evt, e=>{ e.preventDefault(); dropzone.classList.add('dragover'); });
+  });
+  ['dragleave','drop'].forEach(evt=>{
+    dropzone.addEventListener(evt, e=>{ e.preventDefault(); dropzone.classList.remove('dragover'); });
+  });
+  dropzone.addEventListener('drop', e=>{
+    if(e.dataTransfer.files.length){
+      fileInput.files = e.dataTransfer.files;
+      handleFile(fileInput.files[0]);
+    }
+  });
+  fileInput.addEventListener('change', ()=>{
+    if(fileInput.files.length) handleFile(fileInput.files[0]);
+  });
+
+  uploadForm.addEventListener('submit', (event) => {
+    const file = fileInput.files[0];
+    if(!file || !validateFile(file)){
+      event.preventDefault();
+      showStatus('Choose a CSV, Excel, SQL or JSON file before starting analysis.', 'danger');
+      return;
+    }
+
+    uploadSubmit.disabled = true;
+    uploadSubmit.innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Analyzing...';
+  });
+
+  function handleFile(file){
+    if(!validateFile(file)){
+      fileInput.value = '';
+      dropzone.classList.remove('has-file');
+      progressCard.classList.add('d-none');
+      fileMeta.classList.add('d-none');
+      return;
+    }
+
+    clearInterval(progressTimer);
+    dropzone.classList.add('has-file');
+    dropzoneTitle.textContent = file.name;
+    fileMeta.classList.remove('d-none');
+    fileMeta.innerHTML = `<span><i class="bi bi-hdd"></i>${formatBytes(file.size)}</span><span><i class="bi bi-file-earmark-check"></i>${fileExtension(file).toUpperCase()}</span>`;
+    showStatus('Dataset ready for analysis.', 'success');
+    progressCard.classList.remove('d-none');
+    progressFileName.textContent = file.name;
+    let pct = 0;
+    progressBar.style.width = '0%';
+    progressPct.textContent = '0%';
+    progressTimer = setInterval(()=>{
+      pct = Math.min(100, pct + Math.random()*18);
+      progressBar.style.width = pct + '%';
+      progressPct.textContent = Math.round(pct) + '%';
+      if(pct >= 100) clearInterval(progressTimer);
+    }, 200);
+  }
+
+  function validateFile(file){
+    const ext = fileExtension(file);
+    if(!acceptedExtensions.includes(ext)){
+      showStatus('Unsupported file type. Use CSV, Excel, SQL or JSON.', 'danger');
+      return false;
+    }
+    if(file.size > maxBytes){
+      showStatus('This file is larger than the 200MB plan limit.', 'danger');
+      return false;
+    }
+    return true;
+  }
+
+  function fileExtension(file){
+    return file.name.split('.').pop().toLowerCase();
+  }
+
+  function formatBytes(bytes){
+    if(bytes < 1024) return `${bytes} B`;
+    const units = ['KB','MB','GB'];
+    let size = bytes / 1024;
+    let unit = units.shift();
+    while(size >= 1024 && units.length){
+      size /= 1024;
+      unit = units.shift();
+    }
+    return `${size.toFixed(size >= 10 ? 0 : 1)} ${unit}`;
+  }
+
+  function showStatus(message, tone){
+    uploadStatus.className = `mt-3 alert alert-${tone}`;
+    uploadStatus.textContent = message;
+    uploadStatus.classList.remove('d-none');
+  }
+</script>
+{% endblock %}

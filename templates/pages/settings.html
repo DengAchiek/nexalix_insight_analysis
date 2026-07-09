@@ -1,0 +1,108 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Settings — NIA{% endblock %}
+{% block body_class %}app-page{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  {% set active_page = 'settings' %}
+  {% include "components/sidebar.html" %}
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <button class="btn-nia-ghost sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+      <div>
+        <h1>Settings</h1>
+        <div class="sub">Workspace preferences, notifications and data controls.</div>
+      </div>
+      <button type="button" class="btn-nia-primary ripple ms-auto"><i class="bi bi-check2 me-1"></i>Save changes</button>
+    </div>
+
+    <ul class="nav nav-pills nav-pills-nia mb-4" id="settingsTabs" role="tablist">
+      <li class="nav-item" role="presentation"><button class="nav-link active" id="workspace-tab" data-bs-toggle="pill" data-bs-target="#workspace" type="button" role="tab">Workspace</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" id="notifications-tab" data-bs-toggle="pill" data-bs-target="#notifications" type="button" role="tab">Notifications</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" id="data-tab" data-bs-toggle="pill" data-bs-target="#data-controls" type="button" role="tab">Data Controls</button></li>
+    </ul>
+
+    <div class="tab-content">
+      <section class="tab-pane fade show active" id="workspace" role="tabpanel" aria-labelledby="workspace-tab" tabindex="0">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="glass workspace-card">
+              <h6>Workspace profile</h6>
+              <div class="mt-3">
+                <label for="workspaceName" class="form-label">Workspace name</label>
+                <input id="workspaceName" class="form-control" value="Nexalix Analytics">
+              </div>
+              <div class="mt-3">
+                <label for="defaultDataset" class="form-label">Default dataset</label>
+                <select id="defaultDataset" class="form-select">
+                  <option>sales_2026.csv</option>
+                  <option>inventory_q2.xlsx</option>
+                  <option>churn_events.json</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="glass workspace-card">
+              <h6>Analysis defaults</h6>
+              <div class="setting-row">
+                <div><strong>Auto-clean uploads</strong><p>Run missing value and duplicate checks automatically.</p></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked aria-label="Auto-clean uploads"></div>
+              </div>
+              <div class="setting-row">
+                <div><strong>Generate report after analysis</strong><p>Create a summary when dashboard metrics finish.</p></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked aria-label="Generate report after analysis"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-pane fade" id="notifications" role="tabpanel" aria-labelledby="notifications-tab" tabindex="0">
+        <div class="glass workspace-card">
+          <h6>Notifications</h6>
+          <div class="setting-row">
+            <div><strong>Analysis complete</strong><p>Email when an upload finishes processing.</p></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked aria-label="Analysis complete emails"></div>
+          </div>
+          <div class="setting-row">
+            <div><strong>Report shared</strong><p>Notify owners when a report is opened by a teammate.</p></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" aria-label="Report shared notifications"></div>
+          </div>
+          <div class="setting-row">
+            <div><strong>Data quality alerts</strong><p>Flag high missingness, duplicate spikes and unusual outliers.</p></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked aria-label="Data quality alerts"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-pane fade" id="data-controls" role="tabpanel" aria-labelledby="data-tab" tabindex="0">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="glass workspace-card">
+              <h6>Retention</h6>
+              <div class="setting-row">
+                <div><strong>Raw uploads</strong><p>Keep source files for 30 days after analysis.</p></div>
+                <span class="status-pill ready">30 days</span>
+              </div>
+              <div class="setting-row">
+                <div><strong>Generated reports</strong><p>Keep PDF and summary exports in the reports library.</p></div>
+                <span class="status-pill ready">1 year</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="glass workspace-card">
+              <h6>Security</h6>
+              <p>Workspace data is isolated to this account and is never used to train shared models.</p>
+              <a href="{{ url_for('privacy') }}" class="btn-outline-nia mt-4 w-100">Privacy details</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+{% endblock %}

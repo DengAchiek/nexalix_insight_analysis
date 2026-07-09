@@ -1,0 +1,69 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Documentation — NIA{% endblock %}
+{% block body_class %}app-page{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  {% set active_page = 'documentation' %}
+  {% include "components/sidebar.html" %}
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <button class="btn-nia-ghost sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+      <div>
+        <h1>Documentation</h1>
+        <div class="sub">Reference for uploads, dashboards, reports and assistant workflows.</div>
+      </div>
+      <a href="{{ url_for('upload') }}" class="btn-nia-primary ripple ms-auto"><i class="bi bi-cloud-arrow-up me-1"></i>Upload dataset</a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4" data-aos="fade-up">
+        <div class="glass workspace-card h-100">
+          <div class="report-icon mb-3"><i class="bi bi-cloud-arrow-up-fill"></i></div>
+          <h6>Supported inputs</h6>
+          <p>CSV, XLS, XLSX, SQL exports and JSON files. NIA profiles columns, missingness and duplicates at upload time.</p>
+        </div>
+      </div>
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="glass workspace-card h-100">
+          <div class="report-icon mb-3"><i class="bi bi-grid-1x2-fill"></i></div>
+          <h6>Dashboard outputs</h6>
+          <p>Dataset summary, correlation heatmap, trend chart and AI-generated insights are grouped in the dashboard.</p>
+        </div>
+      </div>
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="160">
+        <div class="glass workspace-card h-100">
+          <div class="report-icon mb-3"><i class="bi bi-chat-square-text-fill"></i></div>
+          <h6>Assistant scope</h6>
+          <p>Ask about active datasets, report findings, data quality risks and recommended next analysis steps.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass p-4 mt-5" data-aos="fade-up">
+      <h5 class="mb-4" style="font-family:var(--display); font-weight:600;">Workflow checklist</h5>
+      <div class="flow-wrap">
+        <div class="flow-line"></div>
+        <div class="flow-step">
+          <div class="flow-node">01</div>
+          <div><h5>Upload</h5><p>Select a supported file and let NIA profile the structure.</p></div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-node">02</div>
+          <div><h5>Review</h5><p>Open the dashboard to inspect quality, trends and AI findings.</p></div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-node">03</div>
+          <div><h5>Ask</h5><p>Use Ask NIA to explore causes, segments and recommended follow-up checks.</p></div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-node">04</div>
+          <div><h5>Report</h5><p>Capture the finished analysis in the reports library for sharing.</p></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}

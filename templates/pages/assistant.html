@@ -1,0 +1,118 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Ask NIA — NIA{% endblock %}
+{% block body_class %}app-page{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  {% set active_page = 'assistant' %}
+  {% include "components/sidebar.html" %}
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <button class="btn-nia-ghost sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+      <div>
+        <h1>Ask NIA</h1>
+        <div class="sub mono">sales_2026.csv · 15,320 rows · 18 columns</div>
+      </div>
+      <div class="ms-auto d-flex gap-2">
+        <a href="{{ url_for('dashboard') }}" class="btn-nia-ghost"><i class="bi bi-grid-1x2 me-1"></i>Dashboard</a>
+        <a href="{{ url_for('reports') }}" class="btn-nia-primary ripple"><i class="bi bi-file-earmark-bar-graph me-1"></i>Reports</a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="glass chat-window" data-aos="fade-up">
+          <div class="chat-header">
+            <span class="chat-dot" style="background:#F87171;"></span>
+            <span class="chat-dot" style="background:#FBBF24;"></span>
+            <span class="chat-dot" style="background:#34D399;"></span>
+            <span class="ms-2 mono" style="font-size:.78rem;color:var(--muted);">NIA Assistant</span>
+          </div>
+          <div class="chat-body" id="assistantMessages" style="min-height:430px;">
+            <div class="bubble user">What changed most this quarter?</div>
+            <div class="bubble ai">Revenue is up 32% quarter over quarter. The largest movement came from Region East, where weekly signups rose after marketing spend increased.</div>
+            <div class="bubble user">What should I review next?</div>
+            <div class="bubble ai">Review Region West inventory. It has the highest lost-sales signal and explains most of the March dip.</div>
+          </div>
+          <form class="chat-input-bar" id="assistantForm">
+            <input type="text" id="assistantInput" placeholder="Ask NIA about this dataset..." autocomplete="off" aria-label="Ask NIA about this dataset">
+            <button class="chat-send" type="submit" aria-label="Send question"><i class="bi bi-send-fill"></i></button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="glass workspace-card mb-4" data-aos="fade-up" data-aos-delay="80">
+          <h6>Suggested prompts</h6>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <button type="button" class="prompt-chip" data-prompt="Show the strongest correlations">Strongest correlations</button>
+            <button type="button" class="prompt-chip" data-prompt="Explain the March sales dip">March dip</button>
+            <button type="button" class="prompt-chip" data-prompt="Find outliers by region">Regional outliers</button>
+            <button type="button" class="prompt-chip" data-prompt="Summarize this for leadership">Leadership summary</button>
+          </div>
+        </div>
+
+        <div class="glass workspace-card" data-aos="fade-up" data-aos-delay="140">
+          <h6>Dataset context</h6>
+          <div class="setting-row">
+            <div>
+              <strong>Primary metric</strong>
+              <p>Revenue</p>
+            </div>
+            <span class="status-pill ready">Clean</span>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Missing values</strong>
+              <p>1.3% across 4 columns</p>
+            </div>
+            <i class="bi bi-check-circle-fill" style="color:#34D399;"></i>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Model signal</strong>
+              <p>High confidence trend detection</p>
+            </div>
+            <i class="bi bi-graph-up-arrow" style="color:var(--accent);"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  const assistantForm = document.getElementById('assistantForm');
+  const assistantInput = document.getElementById('assistantInput');
+  const assistantMessages = document.getElementById('assistantMessages');
+  const cannedAnswer = 'NIA found a useful signal in the current dataset. Revenue, inventory pressure and regional performance are the strongest factors to inspect next.';
+
+  document.querySelectorAll('[data-prompt]').forEach((button) => {
+    button.addEventListener('click', () => {
+      assistantInput.value = button.dataset.prompt;
+      assistantInput.focus();
+    });
+  });
+
+  assistantForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const question = assistantInput.value.trim();
+    if(!question) return;
+    appendBubble(question, 'user');
+    assistantInput.value = '';
+    window.setTimeout(() => appendBubble(cannedAnswer, 'ai'), 350);
+  });
+
+  function appendBubble(message, type){
+    const bubble = document.createElement('div');
+    bubble.className = `bubble ${type}`;
+    bubble.textContent = message;
+    assistantMessages.appendChild(bubble);
+    assistantMessages.scrollTop = assistantMessages.scrollHeight;
+  }
+</script>
+{% endblock %}

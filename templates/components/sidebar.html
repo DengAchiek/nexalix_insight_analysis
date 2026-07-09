@@ -1,0 +1,37 @@
+<aside class="app-sidebar" id="appSidebar">
+  <a class="nia-logo" href="{{ url_for('index') }}"><span class="dot"></span>NIA</a>
+
+  <div class="sidebar-section-label">Menu</div>
+  <a href="{{ url_for('index') }}" class="sidebar-link {{ 'active' if active_page == 'index' else '' }}" {% if active_page == 'index' %}aria-current="page"{% endif %}>
+    <i class="bi bi-house-door-fill"></i> Home
+  </a>
+  <a href="{{ url_for('dashboard') }}" class="sidebar-link {{ 'active' if active_page == 'dashboard' else '' }}" {% if active_page == 'dashboard' %}aria-current="page"{% endif %}>
+    <i class="bi bi-grid-1x2-fill"></i> Dashboard
+  </a>
+  <a href="{{ url_for('upload') }}" class="sidebar-link {{ 'active' if active_page == 'upload' else '' }}" {% if active_page == 'upload' %}aria-current="page"{% endif %}>
+    <i class="bi bi-cloud-arrow-up-fill"></i> Upload Dataset
+  </a>
+  <a href="{{ url_for('reports') }}" class="sidebar-link {{ 'active' if active_page == 'reports' else '' }}" {% if active_page == 'reports' %}aria-current="page"{% endif %}>
+    <i class="bi bi-file-earmark-bar-graph-fill"></i> Reports
+  </a>
+  <a href="{{ url_for('assistant') }}" class="sidebar-link {{ 'active' if active_page == 'assistant' else '' }}" {% if active_page == 'assistant' %}aria-current="page"{% endif %}>
+    <i class="bi bi-chat-square-text-fill"></i> Ask NIA
+  </a>
+
+  <div class="sidebar-section-label">Workspace</div>
+  <a href="{{ url_for('settings') }}" class="sidebar-link {{ 'active' if active_page == 'settings' else '' }}" {% if active_page == 'settings' %}aria-current="page"{% endif %}>
+    <i class="bi bi-gear-fill"></i> Settings
+  </a>
+  <a href="{{ url_for('documentation') }}" class="sidebar-link {{ 'active' if active_page == 'documentation' else '' }}" {% if active_page == 'documentation' %}aria-current="page"{% endif %}>
+    <i class="bi bi-question-circle-fill"></i> Documentation
+  </a>
+
+  <div class="sidebar-user">
+    <div class="avatar">JM</div>
+    <div>
+      <div class="name">Jordan Marsh</div>
+      <div class="role">Professional plan</div>
+    </div>
+  </div>
+</aside>
+<button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" hidden></button>

@@ -1,0 +1,96 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Reports — NIA{% endblock %}
+{% block body_class %}app-page{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  {% set active_page = 'reports' %}
+  {% include "components/sidebar.html" %}
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <button class="btn-nia-ghost sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+      <div>
+        <h1>Reports</h1>
+        <div class="sub">Analysis exports, cleaning audits and model summaries.</div>
+      </div>
+      <div class="ms-auto d-flex gap-2">
+        <a href="{{ url_for('dashboard') }}" class="btn-nia-ghost"><i class="bi bi-grid-1x2 me-1"></i>Open dashboard</a>
+        <a href="{{ url_for('upload') }}" class="btn-nia-primary ripple"><i class="bi bi-plus-lg me-1"></i>New analysis</a>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3"><div class="glass dash-stat text-center py-3"><div class="num">37</div><div class="lbl">Generated</div></div></div>
+      <div class="col-6 col-lg-3"><div class="glass dash-stat text-center py-3"><div class="num">11</div><div class="lbl">Shared</div></div></div>
+      <div class="col-6 col-lg-3"><div class="glass dash-stat text-center py-3"><div class="num">4</div><div class="lbl">Scheduled</div></div></div>
+      <div class="col-6 col-lg-3"><div class="glass dash-stat text-center py-3"><div class="num">2</div><div class="lbl">Need review</div></div></div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="glass workspace-card">
+          <div class="report-icon mb-3"><i class="bi bi-file-earmark-bar-graph-fill"></i></div>
+          <h6>Executive Summary</h6>
+          <p>Revenue movement, churn drivers and the top recommended next checks for sales_2026.csv.</p>
+          <a href="{{ url_for('dashboard') }}" class="btn-outline-nia mt-4 w-100">Open report</a>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="glass workspace-card">
+          <div class="report-icon mb-3"><i class="bi bi-clipboard-check-fill"></i></div>
+          <h6>Cleaning Audit</h6>
+          <p>Missing values, duplicate rows and outlier decisions captured for reproducible review.</p>
+          <a href="{{ url_for('upload') }}" class="btn-outline-nia mt-4 w-100">Review inputs</a>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="160">
+        <div class="glass workspace-card">
+          <div class="report-icon mb-3"><i class="bi bi-graph-up-arrow"></i></div>
+          <h6>Forecast Pack</h6>
+          <p>Projected revenue trend, model confidence and model notes for stakeholder updates.</p>
+          <a href="{{ url_for('assistant') }}" class="btn-outline-nia mt-4 w-100">Ask about forecast</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass p-4" data-aos="fade-up">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+        <h5 class="mb-0" style="font-family:var(--display); font-weight:600;">Recent report activity</h5>
+        <span class="status-pill ready">Auto-save on</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table-nia">
+          <thead>
+            <tr><th>Report</th><th>Dataset</th><th>Created</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><i class="bi bi-file-earmark-pdf-fill me-2" style="color:var(--accent);"></i>Q2 Sales Summary</td>
+              <td>sales_2026.csv</td>
+              <td>Today</td>
+              <td><span class="status-pill ready">Ready</span></td>
+              <td><a href="{{ url_for('dashboard') }}" class="nav-link-nia">Open</a></td>
+            </tr>
+            <tr>
+              <td><i class="bi bi-file-earmark-text-fill me-2" style="color:var(--accent);"></i>Inventory Cleaning Audit</td>
+              <td>inventory_q2.xlsx</td>
+              <td>Yesterday</td>
+              <td><span class="status-pill ready">Ready</span></td>
+              <td><a href="{{ url_for('upload') }}" class="nav-link-nia">Review</a></td>
+            </tr>
+            <tr>
+              <td><i class="bi bi-file-earmark-bar-graph-fill me-2" style="color:var(--accent);"></i>Churn Forecast Notes</td>
+              <td>churn_events.json</td>
+              <td>2 days ago</td>
+              <td><span class="status-pill processing">Processing</span></td>
+              <td><a href="{{ url_for('assistant') }}" class="nav-link-nia">Ask NIA</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}

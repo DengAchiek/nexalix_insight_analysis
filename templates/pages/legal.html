@@ -1,0 +1,53 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{% if legal_page == 'privacy' %}Privacy — NIA{% else %}Terms — NIA{% endif %}{% endblock %}
+
+{% block body %}
+{% include "components/navbar.html" %}
+
+<main class="section-nia" style="padding-top:150px;">
+  <div class="container">
+    <div class="mx-auto" style="max-width:820px;">
+      {% if legal_page == 'privacy' %}
+      <div class="section-eyebrow">Privacy</div>
+      <h1 class="section-title">Privacy details</h1>
+      <p class="section-sub mt-3">NIA is designed around private workspace analysis. Uploaded datasets are processed for the requesting workspace and are not used to train shared models.</p>
+      <div class="glass workspace-card mt-5">
+        <div class="setting-row">
+          <div><strong>Data use</strong><p>Files, summaries and assistant answers stay scoped to the current workspace.</p></div>
+          <i class="bi bi-shield-check" style="color:var(--accent);"></i>
+        </div>
+        <div class="setting-row">
+          <div><strong>Retention</strong><p>Raw uploads are retained according to workspace settings and can be removed by an owner.</p></div>
+          <i class="bi bi-clock-history" style="color:var(--accent);"></i>
+        </div>
+        <div class="setting-row">
+          <div><strong>Access</strong><p>Reports and dashboards are available only to authorized workspace members.</p></div>
+          <i class="bi bi-lock-fill" style="color:var(--accent);"></i>
+        </div>
+      </div>
+      {% else %}
+      <div class="section-eyebrow">Terms</div>
+      <h1 class="section-title">Terms of use</h1>
+      <p class="section-sub mt-3">NIA provides analysis assistance and generated summaries for business review. Users remain responsible for validating outputs before making operational decisions.</p>
+      <div class="glass workspace-card mt-5">
+        <div class="setting-row">
+          <div><strong>Acceptable use</strong><p>Upload files you have permission to process and analyze in this workspace.</p></div>
+          <i class="bi bi-file-earmark-check" style="color:var(--accent);"></i>
+        </div>
+        <div class="setting-row">
+          <div><strong>Generated outputs</strong><p>AI findings should be reviewed alongside source data and domain context.</p></div>
+          <i class="bi bi-stars" style="color:var(--accent);"></i>
+        </div>
+        <div class="setting-row">
+          <div><strong>Availability</strong><p>Product capabilities may evolve as the analysis engine and integrations improve.</p></div>
+          <i class="bi bi-arrow-repeat" style="color:var(--accent);"></i>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</main>
+
+{% include "components/footer.html" %}
+{% endblock %}

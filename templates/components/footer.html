@@ -1,0 +1,33 @@
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="nia-logo" href="{{ url_for('landing') }}"><span class="dot"></span>NIA</a>
+        <p class="mt-3" style="color:var(--muted); font-size:.88rem; max-width:280px;">Nexalix Insight Agent — AI powered data intelligence for teams that move fast.</p>
+        <div class="mt-3">
+          <a href="mailto:hello@nexalix.com" class="footer-social" aria-label="Email Nexalix"><i class="bi bi-envelope-fill"></i></a>
+          <a href="{{ url_for('documentation') }}" class="footer-social" aria-label="Open documentation"><i class="bi bi-journal-text"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Company</h6>
+        <a href="{{ url_for('landing') }}#features">Features</a>
+        <a href="{{ url_for('landing') }}#pricing">Pricing</a>
+        <a href="{{ url_for('landing') }}#faq">Documentation</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Legal</h6>
+        <a href="{{ url_for('privacy') }}">Privacy</a>
+        <a href="{{ url_for('terms') }}">Terms</a>
+      </div>
+      <div class="col-lg-4">
+        <h6>Stay in the loop</h6>
+        <p style="color:var(--muted); font-size:.85rem;">Product updates, sent occasionally — never spam.</p>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-4" style="border-top:1px solid var(--card-border);">
+      <span style="color:var(--muted); font-size:.82rem;">© 2026 Nexalix. All rights reserved.</span>
+      <span style="color:var(--muted); font-size:.82rem;">Built with NIA</span>
+    </div>
+  </div>
+</footer>
